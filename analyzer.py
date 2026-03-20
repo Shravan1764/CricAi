@@ -16,16 +16,16 @@ load_dotenv()
 
 class CricketAnalyzer:
     def __init__(self):
-        self.api_key = os.getenv("OPENAI_API_KEY")
+        # Read from Streamlit secrets first, then env
+        try:
+            import streamlit as st
+            self.api_key = st.secrets.get("OPENAI_API_KEY", os.getenv("OPENAI_API_KEY"))
+        except Exception:
+            self.api_key = os.getenv("OPENAI_API_KEY")
+        
         self.client = None
         if self.api_key:
             self.client = OpenAI(api_key=self.api_key)
-
-    def set_api_key(self, key: str):
-        """Set OpenAI API key"""
-        if key and key != self.api_key:
-            self.api_key = key
-            self.client = OpenAI(api_key=key)
 
     def analyze(self, video_path: str, analysis_type: str = "batting") -> Dict:
         """Main analysis entry point"""

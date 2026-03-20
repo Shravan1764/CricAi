@@ -49,13 +49,6 @@ with st.sidebar:
     st.header("Settings")
     analysis_type = st.selectbox("Analysis Type", ["Batting", "Bowling"])
     
-    api_key = st.text_input("OpenAI API Key", type="password", 
-                            value=os.getenv("OPENAI_API_KEY", ""),
-                            help="For AI-powered detailed analysis")
-    
-    if api_key:
-        analyzer.set_api_key(api_key)
-    
     st.divider()
     st.markdown("**How to use:**")
     st.markdown("1. Upload a cricket video")
