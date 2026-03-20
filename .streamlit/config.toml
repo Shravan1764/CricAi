@@ -1,0 +1,10 @@
+[server]
+maxUploadSize = 200
+port = 8501
+
+[theme]
+primaryColor = "#1B5E20"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F4F0"
+textColor = "#1B1B1B"
+font = "sans serif"
